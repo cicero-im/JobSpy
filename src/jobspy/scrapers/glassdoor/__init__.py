@@ -247,7 +247,7 @@ class GlassdoorScraper(Scraper):
                 """,
             }
         ]
-        res = requests.post(url, json=body, headers=headers)
+        res = requests.post(url, json=body, headers=headers, timeout=60)
         if res.status_code != 200:
             return None
         data = res.json()[0]
