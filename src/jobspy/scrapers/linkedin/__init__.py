@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import math
 import time
-import random
 import regex as re
 from typing import Optional
 from datetime import datetime
@@ -37,6 +36,7 @@ from ..utils import (
     currency_parser,
     markdown_converter,
 )
+import secrets
 
 logger = create_logger("LinkedIn")
 
@@ -161,7 +161,7 @@ class LinkedInScraper(Scraper):
                         raise LinkedInException(str(e))
 
             if continue_search():
-                time.sleep(random.uniform(self.delay, self.delay + self.band_delay))
+                time.sleep(secrets.SystemRandom().uniform(self.delay, self.delay + self.band_delay))
                 start += len(job_list)
 
         job_list = job_list[: scraper_input.results_wanted]
